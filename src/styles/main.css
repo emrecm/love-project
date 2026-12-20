@@ -1,0 +1,608 @@
+
+@import url("https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Quicksand:wght@400;500;600;700&display=swap");
+
+/* ==============================
+   GLOBAL
+============================== */
+
+:root {
+  font-family: "Quicksand", sans-serif;
+  color: #fff0f3;
+  background: #4b172f;
+  font-synthesis: none;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  min-width: 320px;
+  min-height: 100vh;
+  overflow: hidden;
+}
+
+button {
+  font: inherit;
+}
+
+/* ==============================
+   INTRO SCENE
+============================== */
+
+.intro-scene {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  width: 100%;
+  min-height: 100vh;
+  min-height: 100svh;
+
+  overflow: hidden;
+  isolation: isolate;
+
+  background:
+    radial-gradient(
+      ellipse at 50% 45%,
+      rgba(190, 74, 112, 0.55),
+      transparent 55%
+    ),
+    linear-gradient(
+      145deg,
+      #351326 0%,
+      #702642 48%,
+      #a94b62 100%
+    );
+}
+
+.ambient-glow {
+  position: absolute;
+  width: 65vw;
+  height: 65vw;
+  max-width: 600px;
+  max-height: 600px;
+
+  border-radius: 50%;
+  background: rgba(255, 133, 160, 0.13);
+  filter: blur(100px);
+
+  z-index: -1;
+}
+
+.intro-content {
+  position: relative;
+  width: 100%;
+  padding: 30px 22px;
+  text-align: center;
+  z-index: 2;
+}
+
+.eyebrow {
+  display: block;
+  margin-bottom: 28px;
+
+  color: #ffc2cf;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 5px;
+}
+
+h1 {
+  font-family: "DM Serif Display", serif;
+  font-size: clamp(38px, 8vw, 72px);
+  font-weight: 400;
+  line-height: 1.2;
+}
+
+h1 span {
+  color: #ffb3c5;
+  font-style: italic;
+}
+
+.intro-description {
+  margin-top: 25px;
+
+  color: #f7cbd5;
+  font-size: 14px;
+  letter-spacing: 0.5px;
+}
+
+/* Start Button */
+
+.start-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 13px;
+
+  margin-top: 45px;
+  padding: 17px 30px;
+
+  border: 2px solid #ffc2cf;
+  border-radius: 4px;
+
+  color: #581d36;
+  background: #ffc2cf;
+
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 3px;
+
+  cursor: pointer;
+
+  box-shadow: 0 6px 0 #a34c68;
+
+  transition:
+    transform 0.2s,
+    box-shadow 0.2s,
+    background 0.2s;
+}
+
+.start-button:hover {
+  background: #ffe0e7;
+  transform: translateY(-3px);
+  box-shadow: 0 9px 0 #a34c68;
+}
+
+.start-button:active {
+  transform: translateY(3px);
+  box-shadow: 0 3px 0 #a34c68;
+}
+
+.button-heart {
+  font-size: 17px;
+}
+
+.bottom-caption {
+  margin-top: 80px;
+
+  color: rgba(255, 220, 230, 0.55);
+  font-size: 9px;
+  letter-spacing: 5px;
+}
+
+/* Floating Hearts */
+
+.floating-hearts {
+  position: absolute;
+  inset: 0;
+
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.floating-heart {
+  position: absolute;
+  bottom: -40px;
+
+  color: rgba(255, 185, 204, 0.65);
+
+  animation: floatHeart linear infinite;
+}
+
+@keyframes floatHeart {
+  0% {
+    transform: translateY(0) rotate(0deg);
+    opacity: 0;
+  }
+
+  15% {
+    opacity: 0.8;
+  }
+
+  85% {
+    opacity: 0.5;
+  }
+
+  100% {
+    transform: translateY(-110vh) rotate(35deg);
+    opacity: 0;
+  }
+}
+
+/* ==============================
+   SHARED SCENE SETTINGS
+============================== */
+
+.character-scene,
+.flower-scene {
+  position: relative;
+
+  width: 100%;
+  min-height: 100vh;
+  min-height: 100svh;
+
+  overflow: hidden;
+  isolation: isolate;
+}
+
+/* ==============================
+   SCENE BACKGROUND
+============================== */
+
+.scene-background img {
+  position: absolute;
+  display: block;
+
+  image-rendering: pixelated;
+  image-rendering: crisp-edges;
+
+  user-select: none;
+}
+
+.scene-background img {
+  position: absolute;
+  display: block;
+
+  image-rendering: pixelated;
+  user-select: none;
+}
+
+/* Sky */
+
+.background-sky {
+  inset: 0;
+
+  width: 100%;
+  height: 100%;
+
+  object-fit: cover;
+  z-index: 0;
+}
+
+/* Mountains */
+
+.background-mountains {
+  bottom: 12%;
+  left: 0;
+
+  width: 100%;
+  height: 45%;
+
+  object-fit: fill;
+  z-index: 1;
+}
+
+/* Clouds */
+
+.background-clouds {
+  top: 15%;
+  left: 0;
+
+  width: 100%;
+  height: auto;
+
+  z-index: 2;
+}
+
+/* Ground */
+
+.background-ground {
+  bottom: 0;
+  left: 0;
+
+  width: 100%;
+  height: 20%;
+
+  object-fit: fill;
+  z-index: 3;
+}
+
+/* Stars */
+
+.background-stars {
+  position: absolute;
+  inset: 0;
+
+  z-index: 2;
+}
+
+.background-star {
+  position: absolute;
+
+  color: #ffe5a8;
+  font-size: clamp(8px, 1.5vw, 14px);
+}
+
+/* ==============================
+   CHARACTER SCENE
+============================== */
+
+.scene-title {
+  position: absolute;
+  top: 15%;
+
+  width: 100%;
+  text-align: center;
+
+  font-family: "DM Serif Display", serif;
+  font-size: clamp(24px, 5vw, 40px);
+
+  color: #ffc2cf;
+
+  z-index: 4;
+}
+
+.prince,
+.fox {
+  position: absolute;
+
+  width: clamp(90px, 18vw, 150px);
+  height: auto;
+
+  left: 0;
+  bottom: 20%;
+
+  object-fit: contain;
+  image-rendering: pixelated;
+
+  z-index: 4;
+}
+
+.fox {
+  bottom: 18%;
+}
+
+/* ==============================
+   FLOWER SCENE
+============================== */
+
+.flower-scene {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.flower-message {
+  position: absolute;
+  top: 17%;
+
+  width: 100%;
+  text-align: center;
+
+  font-family: "DM Serif Display", serif;
+  font-size: clamp(28px, 5vw, 46px);
+
+  color: #ffc2cf;
+
+  z-index: 4;
+}
+
+.flower-container {
+  position: relative;
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  width: min(65vw, 350px);
+  aspect-ratio: 1;
+
+  z-index: 4;
+}
+
+.lily {
+  width: 100%;
+  height: 100%;
+
+  object-fit: contain;
+  image-rendering: pixelated;
+}
+
+.flower-sparkles {
+  position: absolute;
+  inset: 0;
+
+  pointer-events: none;
+  z-index: 5;
+}
+
+.sparkle {
+  position: absolute;
+
+  color: #ffe0e7;
+  font-size: clamp(12px, 3vw, 22px);
+}
+
+/* ==============================
+   RESPONSIVE
+============================== */
+
+@media (max-width: 480px) {
+  .eyebrow {
+    font-size: 9px;
+    letter-spacing: 3px;
+  }
+
+  .intro-description {
+    font-size: 12px;
+  }
+
+  .bottom-caption {
+    margin-top: 65px;
+  }
+
+  .flower-container {
+    width: min(80vw, 350px);
+  }
+}
+
+/* ==============================
+   REDUCED MOTION
+============================== */
+
+
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+  }
+}
+
+.final-message {
+  position: absolute;
+  left: 50%;
+  bottom: 8%;
+  transform: translateX(-50%);
+  width: min(85%, 650px);
+  text-align: center;
+  z-index: 10;
+  opacity: 0;
+}
+
+.final-message p {
+  font-family: "DM Serif Display", serif;
+  font-size: clamp(18px, 3vw, 27px);
+  line-height: 1.6;
+  color: #fff5f7;
+  text-shadow: 0 2px 15px rgba(80, 15, 40, 0.5);
+}
+
+
+.replay-button {
+  display: block;
+  margin: 25px auto 0;
+  padding: 13px 25px;
+  border: 1px solid rgba(255, 255, 255, 0.5);
+  border-radius: 30px;
+  background: rgba(255, 255, 255, 0.15);
+  color: #fff5f7;
+  font-family: "Quicksand", sans-serif;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.3s ease, transform 0.3s ease;
+}
+
+.replay-button:hover {
+  background: rgba(255, 255, 255, 0.3);
+  transform: translateY(-3px);
+}
+
+.music-button {
+  display: block;
+  margin: 15px auto 0;
+  padding: 10px 20px;
+  border: none;
+  background: transparent;
+  color: #fff5f7;
+  font-family: "Quicksand", sans-serif;
+  font-size: 14px;
+  cursor: pointer;
+  opacity: 0.85;
+}
+
+.music-button:hover {
+  opacity: 1;
+}
+
+
+
+/* TABLET */
+@media (max-width: 900px) {
+  .intro-content {
+    width: 90%;
+  }
+
+  .scene-title {
+    font-size: clamp(20px, 4vw, 30px);
+  }
+
+  .prince,
+  .fox {
+    max-width: 35vw;
+    height: auto;
+  }
+
+  .flower-container {
+    max-width: 70vw;
+  }
+
+  .lily {
+    max-width: 100%;
+    height: auto;
+  }
+}
+
+/* MOBİL */
+@media (max-width: 600px) {
+  .intro-scene,
+  .character-scene,
+  .flower-scene {
+    min-height: 100svh;
+    height: 100svh;
+  }
+
+  .intro-content {
+    width: 90%;
+    padding: 20px;
+  }
+
+  .intro-content h1 {
+    font-size: clamp(30px, 8vw, 42px);
+    line-height: 1.2;
+  }
+
+  .intro-description {
+    font-size: 14px;
+  }
+
+  .start-button {
+    padding: 13px 24px;
+  }
+
+  .scene-title {
+    top: 10%;
+    font-size: 22px;
+    text-align: center;
+    width: 90%;
+  }
+
+  .prince {
+    width: 125px;
+    max-width: 35vw;
+  }
+
+  .fox {
+    width: 105px;
+    max-width: 30vw;
+  }
+
+  .flower-message {
+    top: 10%;
+    font-size: 22px;
+  }
+
+  .flower-container {
+    width: 85%;
+    max-width: 380px;
+  }
+
+  .lily {
+    width: 100%;
+    height: auto;
+  }
+
+  .final-message {
+    bottom: 5%;
+    width: 90%;
+  }
+
+  .final-message p {
+    font-size: 18px;
+    line-height: 1.5;
+  }
+
+  .replay-button {
+    font-size: 13px;
+    padding: 11px 20px;
+  }
+}
